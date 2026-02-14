@@ -1,0 +1,229 @@
+/* 全局样式覆盖和自定义变量 */
+
+/* 道家风格主题色 */
+@primary-color: #d42300; /* 朱砂红 */
+@primary-bg: #f5f3ef; /* 云峰白 */
+@secondary-bg: #e8e4da; /* 淡墨灰 */
+@text-color: #2a2a2a; /* 焦墨黑 */
+@accent-color: #009688; /* 松石绿 */
+@border-color: #dcdcdc;
+
+/* 太极阴阳配色 */
+@yin-color: #333;
+@yang-color: #fff;
+
+/* 布局变量 */
+@layout-header-height: 64px;
+@layout-footer-height: 70px;
+
+/* 全局字体 */
+@font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+  "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+  "Noto Color Emoji";
+
+/* 水墨晕染背景样式 - 修改为类选择器避免Stylelint误报 */
+.watercolor-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(212, 35, 0, 0.05) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(0, 150, 136, 0.05) 0%, transparent 20%),
+    radial-gradient(circle at 50% 50%, rgba(42, 42, 42, 0.03) 0%, transparent 30%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 动态太极背景样式 - 修改为类选择器避免Stylelint误报 */
+.taiji-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -2;
+  opacity: 0.05;
+  background: 
+    radial-gradient(circle at 30% 40%, @yin-color 0%, transparent 8%),
+    radial-gradient(circle at 70% 60%, @yang-color 0%, transparent 8%);
+}
+
+.app-layout {
+  min-height: 100vh;
+  background-color: @primary-bg;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.app-layout::before {
+  /* 使用类选择器应用样式 */
+  .watercolor-bg();
+  content: "";
+}
+
+.app-layout::after {
+  /* 使用类选择器应用样式 */
+  .taiji-bg();
+  content: "";
+  animation: rotate 60s linear infinite;
+}
+
+/* 旋转动画 */
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 全局卡片容器样式 */
+.global-card-container {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid @border-color;
+  background-color: #fff;
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  .ant-card-head {
+    border-bottom: 1px solid @border-color;
+    padding: 0 24px;
+
+    .ant-card-head-title {
+      padding: 16px 0;
+    }
+  }
+
+  .ant-card-body {
+    padding: 24px;
+  }
+}
+
+/* 全局表单元素样式 */
+.global-form-item {
+  .ant-form-item-label > label {
+    font-weight: 500;
+    color: @text-color;
+  }
+
+  .ant-input,
+  .ant-select-selector,
+  .ant-picker {
+    border-radius: 6px;
+  }
+
+  .ant-input:focus,
+  .ant-select-focused .ant-select-selector,
+  .ant-picker-focused {
+    border-color: @accent-color;
+    box-shadow: 0 0 0 2px fade(@accent-color, 20%);
+  }
+}
+
+/* 全局按钮样式 */
+.global-button {
+  border-radius: 6px;
+  font-weight: 500;
+
+  &.ant-btn-primary {
+    background-color: @primary-color;
+    border-color: @primary-color;
+
+    &:hover,
+    &:focus {
+      background-color: fade(@primary-color, 80%);
+      border-color: fade(@primary-color, 80%);
+    }
+  }
+
+  &.ant-btn-default {
+    border-color: @border-color;
+    color: @text-color;
+
+    &:hover,
+    &:focus {
+      border-color: @accent-color;
+      color: @accent-color;
+    }
+  }
+}
+
+/* 全局标题样式 */
+.global-title {
+  color: @text-color;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+/* 全局分割线样式 */
+.global-divider {
+  &.ant-divider-horizontal {
+    margin: 24px 0;
+    border-color: @border-color;
+  }
+}
+
+/* 全局空状态样式 */
+.global-empty {
+  text-align: center;
+  padding: 48px 0;
+
+  .anticon {
+    margin-bottom: 16px;
+    font-size: 48px;
+    color: #999;
+  }
+
+  .ant-typography {
+    font-size: 16px;
+  }
+}
+
+/* 全局列表项样式 */
+.global-list-item {
+  padding: 16px 0;
+  border-bottom: 1px solid #f0f0f0;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .ant-list-item-meta-title {
+    margin-bottom: 8px;
+  }
+}
+
+/* 全局响应式布局 */
+@media (max-width: 768px) {
+  .global-card-container {
+    .ant-card-head {
+      padding: 0 16px;
+
+      .ant-card-head-title {
+        padding: 12px 0;
+      }
+    }
+
+    .ant-card-body {
+      padding: 16px;
+    }
+  }
+
+  .global-title {
+    margin-bottom: 16px;
+  }
+
+  .global-divider {
+    &.ant-divider-horizontal {
+      margin: 16px 0;
+    }
+  }
+}
