@@ -1,0 +1,117 @@
+/* 全局样式重置和基础设置 */
+
+/* 定义全局变量 */
+@primary-color: #d42300; /* 朱砂红 */
+@primary-bg: #f5f3ef; /* 云峰白 */
+@secondary-bg: #e8e4da; /* 淡墨灰 */
+@text-color: #2a2a2a; /* 焦墨黑 */
+@accent-color: #009688; /* 松石绿 */
+@border-color: #dcdcdc;
+
+@font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+  "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+  "Noto Color Emoji";
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: @font-family;
+  background-color: @primary-bg;
+  color: @text-color;
+  line-height: 1.6;
+}
+
+/* 滚动条样式优化 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+  
+  &:hover {
+    background: #a8a8a8;
+  }
+}
+
+/* 全局链接样式 */
+a {
+  color: @primary-color;
+  text-decoration: none;
+  transition: color 0.3s;
+  
+  &:hover {
+    color: darken(@primary-color, 10%);
+  }
+}
+
+/* 全局按钮样式统一 */
+.ant-btn {
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.ant-btn-primary {
+  box-shadow: 0 2px 4px rgba(212, 35, 0, 0.2);
+  
+  &:hover, &:focus {
+    box-shadow: 0 4px 8px rgba(212, 35, 0, 0.3);
+  }
+}
+
+/* 全局卡片样式统一 */
+.ant-card {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09);
+  border: 1px solid @border-color;
+}
+
+/* 全局输入框样式统一 */
+.ant-input,
+.ant-select-selector {
+  border-radius: 6px !important;
+  
+  &:focus {
+    border-color: @accent-color !important;
+    box-shadow: 0 0 0 2px rgba(0, 150, 136, 0.2) !important;
+  }
+}
+
+/* 全局标签页样式统一 */
+.ant-tabs-tab {
+  font-weight: 500;
+}
+
+/* 全局标题样式 */
+.ant-typography h1,
+.ant-typography h2,
+.ant-typography h3,
+.ant-typography h4 {
+  color: @text-color;
+  font-weight: 600;
+}
+
+/* 全局段落样式 */
+.ant-typography p {
+  color: @text-color;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* 响应式优化 */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 0 16px;
+  }
+  
+  .ant-card {
+    margin-bottom: 16px;
+  }
+}
